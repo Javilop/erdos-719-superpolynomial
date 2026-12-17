@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A superpolynomial range for the Erdős–Sauer decomposition problem},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-superpolynomial}{\texttt{github.com/Javilop/erdos-719-superpolynomial}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\newcommand{\markref}[1]{\textbf{\color{sea}#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}A superpolynomial range}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 17 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+A superpolynomial range for the\\
+Erdős--Sauer decomposition problem\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 17 December 2026\par
+\medskip
+\heading{Abstract}
+We increase the leading coefficient in the exponent of the
+superpolynomial range of Martini \cite{nms} from $1/2$ to $1$.
+The decomposition in Erdős problem 719 exists for every $r$-graph on
+$n$ vertices with
+\[
+ n\le \exp\!\left(c\,\frac{(\log r)^2}{\log\log r}\right)
+ \qquad(0<c<1,\quad r\text{ sufficiently large in terms of }c).
+\]
+We prove a stronger statement for arbitrary uniform families. The key
+step samples a packing and then samples each remaining set at a rate
+depending on its number of contacts with that packing. A single
+weighted sum controls all contact counts up to a variable cutoff.
+
+\sect{1}{Statements}
+A face of a $k$-set is a $(k-1)$-subset. Two $k$-sets \emph{touch} if
+they share a face. In a finite family $\F$ of $k$-sets, let $m$ be the
+maximum size of a packing, a subfamily in which no two distinct
+members touch. Let $\tau$ be the minimum number of faces needed to
+meet every member by inclusion.
+
+\heading{Theorem 1}
+Let $t\ge2$ be an integer and $k\ge(1024t)^{t+1}$. Then
+\[
+       |\F|\le (k/16)^{t+1}m
+       \quad\Longrightarrow\quad \tau\le (k-3)m.
+\]
+There is no restriction on the size of the ground set in this assertion.
+
+\heading{Corollary 2}
+Let $r=k-1$ with $k,t$ as in Theorem 1. Every simple $r$-uniform
+hypergraph on $n\le(k/16)^{t+1}$ vertices has a partition of its edges
+into single edges and copies of $\K$ with at most $\ex_r(n,\K)$
+parts. Here $\ex_r(n,\K)$ is the largest possible number of edges in
+a simplex-free $r$-graph on $n$ vertices.
+
+\heading{Scope}
+These are sufficient conditions with large rank thresholds. The original
+problem of Erdős and Sauer \cite{er,bloom} concerns all $r\ge2$ and all $n$.
+Section 5 derives the asymptotic range and explains the connection to
+earlier results.
+
+
+\sect{2}{Packing geometry and sampling}
+Fix a maximum packing $\M$ of size $m>0$. The case $m=0$ is immediate.
+Call faces of members of $\M$ \emph{base faces}, and all other faces
+\emph{external}. Each base face has a unique owner in $\M$. For a set
+$B\in\F\setminus\M$, let $N(B)$ be the set of members of $\M$ touching
+$B$ and put $b(B)=|N(B)|$. By maximality $b(B)\ge1$. There are exactly
+$b(B)$ base faces in $B$, since distinct $k$-sets share at most one face.
+A member with $b(B)=1$ is private to its unique neighbour.
+
+Put $L=1024t$ and $q=16/k$. For any collection $\B$ of members with
+$2\le b(B)\le t$, give $B$ weight $w_B=q^{b(B)}$. Write
+\[
+ W=\sum_{B\in\B}w_B,\qquad
+ d(f)=\sum_{B\in\B:\,f\subset B}w_B
+\]
+for the total weight and the weight through a face $f$.
+
+\newpage
+\heading{Lemma 3}
+Suppose $x=W/m\ge1$. For any real $a\ge1$ with $a^{t-1}\le x$,
+at least one of the following holds.
+\begin{itemize}
+\item Some base face has $d(f)>x/(16t)$.
+\item Some external face has $d(f)>xLa/256$.
+\end{itemize}
+
+\begin{proof}
+Suppose both bounds on the degrees hold in the opposite weak direction.
+Choose a random subfamily $S$ of $\M$ by retaining each member independently
+with probability $s=q/(La)$. For each $B\in\B$ also toss a fresh independent
+coin with success probability
+\[
+       p_B=\frac{2s}{x}(La)^{b(B)}
+       \le 2qL^{t-1}\le 32/L^2 .
+\]
+Indeed $b(B)-1\le t-1$ and $a^{t-1}\le x$. Select $B$ if its coin succeeds
+and $N(B)\subseteq S$. The probability of selection is
+\[
+       s^{b(B)}p_B=\frac{2s}{x}w_B,
+\]
+so the expected number selected is $2sm$.
+
+Condition on the selection of a fixed $B$. For $B'\ne B$ write $h=|N(B)\cap N(B')|$.
+Conditioned on the selection of $B$, the probability of selecting $B'$ is
+$(2s/x)w_{B'}s^{-h}$. We bound the conditional expected number of
+selected $B'$ touching $B$ by considering three cases.
+
+
+\heading{No common neighbour.}
+A shared face is external, since a base face would give a common owner.
+There are at most $k$ faces in $B$, so this contribution is at most
+\[
+         (2s/x)\, k\,xLa/256 = 1/8.
+\]
+
+\heading{One common neighbour.}
+The contribution through base faces is at most
+$(2/x)t\,x/(16t)=1/8$. For the other contacts fix the common neighbour
+$C\in N(B)$ and the shared external face $f$ of $B$ and $B'$. Then
+$f\not\subseteq C$. Since $B$ contains $f$ and touches $C$, we have
+$|f\cap C|=k-2$. There are only two ways to extend $f$ to a $k$-set
+touching $C$, by adding a point of $C\setminus f$. One extension is $B$.
+This leaves at most $tk$ choices of $B'$ over all $C,f$. Each has
+$w_{B'}\le q^2$. The extra contribution is at most
+\[
+             (2/x)tkq^2\le 512t/k\le 1/8.
+\]
+
+\heading{At least two common neighbours.}
+For two distinct $C,D\in\M$, there are at most four $k$-sets touching
+both. Their existence requires $|C\cap D|=k-2$, as the packing excludes
+a larger intersection. Any such set contains $C\cap D$ and one point
+from each difference, giving four choices. Thus there are at most
+$4\binom t2$ candidates. The independent coin of each must still succeed.
+This gives a contribution at most
+\[
+             4\binom t2\,32/L^2\le 64t^2/L^2 < 1/8.
+\]
+
+The sum is strictly less than $1/2$. By the union bound each selected
+member has conditional probability greater than $1/2$ of touching no
+other selected member. The expected number of such isolated members is
+therefore greater than $sm$. For every outcome the isolated members
+are a packing, and their neighbours all lie in $S$. They can replace
+$S$ in $\M$. Maximal cardinality forces their number to be at most
+$|S|$, whose expectation is $sm$. This is a contradiction.
+\end{proof}
+
+The dependence of $p_B$ on $b(B)$ gives the same normalization for
+all $B$. The cost of the last case depends on the cutoff $t$, even
+when a set has many common neighbours with another.
+
+
+\sect{3}{Paying for high degrees}
+Start with all outside members having between two and $t$ contacts.
+We shall reserve a set $R$ of base faces and buy a set $P$ of external
+faces. Whenever a face is chosen, remove from $\B$ every member
+containing it. At each step $W$, $x$ and $d(f)$ refer to this remaining
+collection.
+
+\heading{Lemma 4}
+Under the hypotheses of Theorem 1, one can achieve
+\[
+             W<m,\qquad |R|\le km/8,\qquad |P|\le m .
+\]
+
+\begin{proof}
+While $x\ge1$ take the integer $j\ge0$ with $2^j\le x<2^{j+1}$ and set
+\[
+                   a=2^{\lfloor j/(t-1)\rfloor}.
+\]
+Thus $a^{t-1}\le 2^j\le x$. Apply Lemma 3 and choose one of the
+faces it supplies. Each choice removes a member, so this procedure
+terminates. A chosen face is never chosen again.
+
+In level $j$ the total weight removed is less than $2^{j+1}m$, since
+$W$ decreases. Each base choice removes more than $2^j/(16t)$.
+There are at most $32tm$ such choices per level. The initial $W$
+is at most $|\F|\le (k/16)^{t+1}m$. Hence the number of levels is at most
+\[
+       1+(t+1)\log_2 k \le 2(t+1)\sqrt{k}\le k/(256t).
+\]
+Here $\log_2 k\le\sqrt{k}$ for $k\ge16$, and
+$\sqrt{k}\ge512t(t+1)$ follows from the rank hypothesis. For $t=2$
+it follows by substitution, and for $t\ge3$ use
+$\sqrt{k}\ge(1024t)^2$. This gives $|R|\le km/8$.
+
+Each external choice removes more than $2^jLa/256$. Their total number
+is at most
+\[
+   \frac{512m}{L}\sum_{j\ge0}2^{-\lfloor j/(t-1)\rfloor}
+   =\frac{1024(t-1)m}{L}\le m .
+\]
+This completes the proof.
+\end{proof}
+
+Keeping a base face only removes a possible saving in the next step.
+An external face has to be paid for outright. This is why the
+thresholds for these two choices scale differently.
+
+
+\sect{4}{Rounding the cover}
+\begin{proof}[Proof of Theorem 1]
+Use $R,P$ from Lemma 4. Start with all $km$ base faces and all of $P$.
+Independently delete each base face outside $R$ with probability $q$.
+If $Z$ is the total number deleted, then
+\[
+           \E Z=q(km-|R|)\ge 14m .
+\]
+
+\heading{Packing blocks and private members.}
+For each $U\in\M$, let $z_U$ count its deleted faces. We can repair
+$U$ and all its private members at cost at most $1+z_U/2$.
+To see this, note that the private members of $U$ pairwise touch,
+since two that do not touch could replace $U$ in $\M$. They also
+all touch $U$.
+
+If the private members use just one face of $U$, that face covers them
+and $U$. If there are none, any face of $U$ suffices. Otherwise write
+a private member as $U-\{y\}+\{v\}$ with $v\notin U$. Two private
+members using different omissions must have the same added point in
+order to touch. Comparing with a private member at another omission
+thus fixes the added point for every private member. In particular
+there is at most one private member per omission.
+At most $z_U$ of them can be uncovered. Pair the uncovered members
+together with $U$, using one common face per pair and any face of
+a singleton. The cost is at most
+$\lceil(z_U+1)/2\rceil\le1+z_U/2$.
+
+\heading{Members with at least two contacts.}
+Every member removed in Lemma 4 is covered by $R$ or $P$. For every
+other member $B$ with $b(B)\ge2$, the probability of needing repair
+is at most $q^{b(B)}$, since all its distinct base faces must have
+been deleted. Add one face for each still uncovered member. For
+$2\le b(B)\le t$ the expected cost is at most $W<m$. For $b(B)>t$
+it is at most $|\F|q^{t+1}\le m$.
+
+The expected size of the resulting cover is at most
+\[
+     km + |P|-\E Z + m+\tfrac12\E Z + W+|\F|q^{t+1}
+     \le km+4m-7m=(k-3)m .
+\]
+Some outcome is at least as good as this average.
+\end{proof}
+
+
+\sect{5}{Application and comparison}
+\begin{proof}[Proof of Corollary 2]
+Take $\F$ to be the vertex sets of the copies of $\K$ in the given
+hypergraph $H$. For $n>0$, label the vertices by the residues modulo
+$n$ and colour each member by the sum of its labels, as in Graham and
+Sloane \cite{gs}. Distinct members sharing a face have different sums.
+Every colour class is therefore a packing and $|\F|\le nm$. The empty
+ground set is immediate.
+
+Removing the edges of a face cover destroys all simplices, so
+$|E(H)|-\tau\le\ex_r(n,\K)$. Use a maximum packing of simplices and
+take every unused edge singly. The number of parts is
+\[
+ |E(H)|-rm\le |E(H)|-\tau \le\ex_r(n,\K)
+\]
+by Theorem 1. This proves the assertion.
+\end{proof}
+
+\heading{Growth of the range}
+Fix $0<c<c'<1$. For large $k$ choose
+$t=\lfloor c'\log k/\log\log k\rfloor$. Then
+$(t+1)\log(1024t)=(c'+o(1))\log k$, so the rank hypothesis holds.
+Moreover
+\[
+ \log\big((k/16)^{t+1}\big)
+  =(c'+o(1))\frac{(\log k)^2}{\log\log k}.
+\]
+As $r=k-1$, this implies the range in the abstract. For every fixed $d$,
+the ratio of its upper endpoint to $r^d$ tends to infinity.
+
+\heading{Relation to preceding work}
+The private-member exchange used in Section 4 follows the work of
+Yu and of Davis and collaborators \cite{yu,davis}. Our earlier
+argument \cite{jl} combines two estimates on one independent set to
+obtain a quadratic range. The direct starting point here is Martini's
+work \cite{nm} on reducing two- and three-contact families by reserving
+or purchasing faces, with sampling in the three-contact case. His
+quartic bound includes $8n\le r^4$ for $r\ge10^6$.
+
+Martini's subsequent explicit bound \cite{nms} already covers all
+fixed polynomial degrees. It gives $n\le\lfloor r/4\rfloor^{u+1}$
+for integers $u\ge3$ with $r\ge(128u^2)^u$. The largest such $u$
+is $(1/2+o(1))\log r/\log\log r$, by taking logarithms. Our
+threshold $(1024t)^{t+1}$ changes that coefficient to $1$.
+
+In Lemma 3 the coin probability compensates for the actual number of
+contacts, throughout a range whose upper endpoint can grow with the
+rank. The bound of four common neighbours controls every overlap of
+order at least two. The scale $a$ in Lemma 4 makes the total purchase
+cost summable. The large thresholds here leave the earlier explicit
+bounds useful for smaller parameters.
+
+
+\newpage
+\sect{6}{Reproducibility and attribution}
+\heading{Proof and files}
+The proof in Sections 2--5 is self-contained. The source of this
+article, exact arithmetic checks, and a description of the scope of
+the verification are available at
+\begin{center}
+\repo.
+\end{center}
+The auxiliary calculations use rational arithmetic. The argument
+applies uniformly in the parameters, independently of any finite
+enumeration.
+
+\heading{AI use}
+Javi Lopez directed this project. OpenAI Codex was used extensively to
+develop the argument, search for related work, test the estimates,
+write code and prepare this manuscript.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}.
+Research note, revision \texttt{f52a94a}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{gs} R. L. Graham and N. J. A. Sloane.
+\href{https://doi.org/10.1109/TIT.1980.1056141}{Lower bounds for constant weight codes}.
+IEEE Trans. Inform. Theory \textbf{26} (1980), 37--43.
+\bibitem{jl} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-quadratic/tree/9ea6a0a20f9aa144541efd4dc29c7da447cbce11}{A density bound for face covers and two applications to the Erdős--Sauer problem}.
+Revision \texttt{9ea6a0a}, 17 December 2026.
+\bibitem{nm} N. F. Martini.
+\href{https://github.com/rolottr/erdos-719/blob/e6dda6c2b6960567b26aa18ad6a0250e4d92fa12/Erdos719/SharperCubic.lean}{Cubic and quartic ranges for the Erdős--Sauer decomposition problem}.
+Erdős Problem 719, version 2.3.0 preview, revision
+\texttt{e6dda6c}, 17 December 2026. See in particular
+\texttt{tripleSample}, \texttt{tripleStep} and \texttt{tripleReduce}.
+\bibitem{nms} N. F. Martini.
+\href{https://github.com/rolottr/erdos-719/blob/e619948e52320f5c86888e3cd0e44efe31829317/Erdos719/SuperPoly.lean}{Erdős Problem 719, version 2.3.0, \texttt{SuperPoly.lean}}.
+Revision \texttt{e619948}, 17 December 2026.
+See \texttt{erdos\_719\_degree\_cone}.
+\bibitem{yu} Y. Yu.
+\href{https://zenodo.org/records/24766617}{Erdős Problem 719 holds when each edge lies in $\le 1+\lfloor r/2\rfloor$ copies of $K_{r+1}^r$}.
+Zenodo 24766617, 3 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
