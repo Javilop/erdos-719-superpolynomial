@@ -1,5 +1,4 @@
 """Reproducible spot checks for the paper. No search data or float arithmetic."""
-import argparse
 from fractions import Fraction as Q
 from itertools import combinations
 from math import comb
@@ -9,19 +8,6 @@ import re
 if not __debug__:
     raise RuntimeError("Run with assertions enabled.")
 root = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser()
-parser.add_argument("--axioms", type=Path)
-opts = parser.parse_args()
-if opts.axioms:
-    names = {"normalize", "conditional_sum", "isolation", "rounding"}
-    pattern = r"'SuperSauer\.(\w+)' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
-    lines = [line.strip() for line in opts.axioms.read_text().splitlines() if line.strip()]
-    assert len(lines) == len(names)
-    assert all(re.fullmatch(pattern, line) for line in lines), lines
-    assert {re.fullmatch(pattern, line)[1] for line in lines} == names
-    print("All four axiom reports match.")
-    raise SystemExit
-
 imports = set()
 for file in sorted((root / "formal").glob("*.lean")):
     source = file.read_text()
@@ -74,3 +60,8 @@ for t in [2, 3, 4, 5, 6, 8, 11, 16, 24, 32, 48, 64]:
                     assert coin * s**b == 2*s/x * q**b
                     trials += 1
 print(f"Exact normalization and budget checks: {trials} parameter tuples.")
+
+# Corollary 2, t=2. These constants also appear in the Lean audit.
+r, n = 8589934591, 154742504910672534362390528
+assert (1024 * 2) ** 3 == r + 1 and n * 16**3 == (r + 1)**3
+print("Boundary parameters checked exactly.")

@@ -1,5 +1,5 @@
 name = "sauer719"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Sauer719"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Sauer719"
-roots = ["Selection", "Arithmetic", "Audit"]
+roots = ["Arithmetic", "Assembly", "Asymptotic", "Audit", "Base", "Bounds", "Charges", "Coins", "Contacts", "Costs", "Decomposition", "Delete", "Dyadic", "Experiment", "Faces", "Heavy", "Levels", "LocalCounts", "Moments", "Packing", "Peel", "Rates", "Repairs", "Residues", "Restore", "Sampling", "Selection", "Statement", "Superpolynomial"]

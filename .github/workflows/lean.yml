@@ -6,7 +6,7 @@ permissions:
 
 jobs:
   verify:
-    name: Partial Lean verification and exact checks
+    name: Full Lean verification, statement comparison and exact checks
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -23,6 +23,7 @@ jobs:
           git rev-parse HEAD | tee results/revision.txt
           sha256sum --check SHA256SUMS
           python3 -B ci/check.py | tee results/checks.txt
+          python3 -B ci/upstream.py --upstream | tee results/statement.txt
       - name: Install Lean 4.33.1
         run: bash ci/install-lean.sh
       - name: Pinned dependencies and Mathlib imports
@@ -39,7 +40,7 @@ jobs:
           set -euo pipefail
           lake build --wfail | tee ../results/build.txt
           lake env lean -DwarningAsError=true Audit.lean | tee ../results/axioms.txt
-          python3 -B ../ci/check.py --axioms ../results/axioms.txt
+          python3 -B ../ci/upstream.py --axioms ../results/axioms.txt
       - name: Negative controls
         run: |
           set -euo pipefail
@@ -53,15 +54,15 @@ jobs:
       - name: Public verification record
         run: |
           {
-            echo '## Erdős 719 · Superpolynomial range · Auxiliary lemmas'
+            echo '## Erdős 719 · Superpolynomial range · Full Lean proof of the stated range'
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'These checks cover auxiliary lemmas. The main proof is in the article. Fresh replay of Audit and its imports passed.'
+            echo 'The face cover, explicit range and logarithmic bound were built from source. Fresh replay of Audit and its imports passed.'
             echo
             echo '~~~text'
             grep 'axioms' results/axioms.txt
-            cat results/checks.txt results/negative.txt
+            cat results/statement.txt results/checks.txt results/negative.txt
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload verification logs
